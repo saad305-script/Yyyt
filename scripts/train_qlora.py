@@ -42,7 +42,7 @@ def main():
         fp16=not use_bf16,bf16=use_bf16,report_to="none",
         remove_unused_columns=False)
     trainer=SFTTrainer(model=model,args=args,train_dataset=ds,
-        processing_class=tok,peft_config=lora,dataset_text_field="text",
+        tokenizer=tok,peft_config=lora,dataset_text_field="text",
         max_seq_length=a.max_length)
     trainer.train()
     trainer.save_model(a.output); tok.save_pretrained(a.output)
