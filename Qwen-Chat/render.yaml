@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: qwen-chat-sa
+    runtime: python
+    plan: free
+    rootDir: Qwen-Chat
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: QWEN_BASE_URL
+        value: https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1
+      - key: QWEN_MODEL
+        value: qwen4-35b-a3b
+      - key: QWEN_API_KEY
+        sync: false
+      - key: APP_ACCESS_PASSWORD
+        sync: false
+      - key: MAX_HISTORY_MESSAGES
+        value: "24"
