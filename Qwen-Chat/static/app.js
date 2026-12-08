@@ -24,8 +24,9 @@ function removeWelcome(){
 async function load(){
   try{
     const h=await fetch("/api/health").then(r=>r.json());
-    statusEl.textContent=h.model_configured&&h.endpoint_configured?"الخادم جاهز":"بانتظار إعداد Qwen";
-    statusEl.className="status "+(h.model_configured&&h.endpoint_configured?"ok":"");
+    const ready=h.model_configured&&h.password_required;
+    statusEl.textContent=ready?"الخادم جاهز":"بانتظار إعداد الحماية أو Qwen";
+    statusEl.className="status "+(ready?"ok":"");
     const data=await fetch("/api/history?conversation_id="+conversationId,{headers:authHeaders()}).then(r=>r.json());
     if(data.messages.length){
       removeWelcome();
