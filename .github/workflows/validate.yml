@@ -21,3 +21,6 @@ jobs:
           assert all(isinstance(row.get("text"), str) and row["text"].strip() for row in rows)
           print(f"Validated {len(rows)} training examples")
           PY
+
+      - name: Compile Qwen Chat backend
+        run: python -m py_compile Qwen-Chat/app/main.py
