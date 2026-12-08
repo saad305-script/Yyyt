@@ -3,6 +3,10 @@ const input=document.getElementById("prompt");
 const list=document.getElementById("messages");
 const send=document.getElementById("send");
 const statusEl=document.getElementById("status");
+const passwordInput=document.getElementById("access-password");
+passwordInput.value=sessionStorage.getItem("qwenAppPassword")||"";
+passwordInput.addEventListener("input",()=>sessionStorage.setItem("qwenAppPassword",passwordInput.value));
+function authHeaders(extra={}){return {...extra,"X-App-Password":passwordInput.value}}
 const conversationId="main";
 
 function bubble(role,text){
@@ -22,7 +26,7 @@ async function load(){
     const h=await fetch("/api/health").then(r=>r.json());
     statusEl.textContent=h.model_configured&&h.endpoint_configured?"الخادم جاهز":"بانتظار إعداد Qwen";
     statusEl.className="status "+(h.model_configured&&h.endpoint_configured?"ok":"");
-    const data=await fetch("/api/history?conversation_id="+conversationId).then(r=>r.json());
+    const data=await fetch("/api/history?conversation_id="+conversationId,{headers:authHeaders()}).then(r=>r.json());
     if(data.messages.length){
       removeWelcome();
       data.messages.forEach(m=>bubble(m.role==="user"?"user":"assistant",m.content));
@@ -43,7 +47,7 @@ form.addEventListener("submit",async e=>{
   send.disabled=true;
   const pending=bubble("assistant","يفكر…");
   try{
-    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,conversation_id:conversationId})});
+    const res=await fetch("/api/chat",{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify({message,conversation_id:conversationId})});
     const data=await res.json();
     if(!res.ok) throw new Error(data.detail||"حدث خطأ");
     pending.textContent=data.reply;
