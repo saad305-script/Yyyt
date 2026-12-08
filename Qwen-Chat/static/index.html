@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>Qwen Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">Q</span><div><strong>Qwen Chat</strong><small>دردشة خاصة بنموذجك</small></div></div>
+      <span id="status" class="status">يتحقق من الاتصال…</span>
+    </header>
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="welcome">
+        <div class="orb">✦</div>
+        <h1>أهلاً بك</h1>
+        <p>ابدأ محادثة مع نموذج Qwen بعد ربط خادم النموذج.</p>
+      </div>
+    </section>
+    <form id="chat-form" class="composer">
+      <textarea id="prompt" rows="1" maxlength="12000" placeholder="اكتب رسالتك هنا…" aria-label="رسالتك"></textarea>
+      <button id="send" type="submit" aria-label="إرسال">➤</button>
+    </form>
+    <footer>تُحفظ المحادثة على خادم التطبيق. لا تضع مفاتيح API في المتصفح.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
